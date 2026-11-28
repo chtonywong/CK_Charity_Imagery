@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CK Charity Foundation Limited</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Anime.js & Three.js CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#2c5e50',   /* Deep Forest Green */
+                            secondary: '#3d7a69', /* Medium Sage Green */
+                            accent: '#519482',    /* Soft Emerald Accent */
+                            light: '#f2f7f5',     /* Very Light Mint/Green Background */
+                            dark: '#1b3b32'       /* Dark Pine Green */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans TC -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom subtle scrollbar for Initiatives text container */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(110, 231, 183, 0.45);
+            border-radius: 9999px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(110, 231, 183, 0.75);
+        }
+
+        /* Section 1: Diagonal Slanted Picture Panels & Vertical Opposing Slide Animation */
+        .hero-panel {
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        @media (max-width: 768px) {
+            .hero-panel {
+                clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+            }
+        }
+
+        @keyframes slideDownLoop {
+            0% {
+                transform: translateY(0%);
+            }
+
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        @keyframes slideUpLoop {
+            0% {
+                transform: translateY(-50%);
+            }
+
+            100% {
+                transform: translateY(0%);
+            }
+        }
+
+        .animate-track-down {
+            animation: slideDownLoop 28s linear infinite;
+        }
+
+        .animate-track-up {
+            animation: slideUpLoop 32s linear infinite;
+        }
+
+        .hero-slider-wrapper:hover .animate-track-down,
+        .hero-slider-wrapper:hover .animate-track-up {
+            animation-play-state: paused;
+        }
+
+        /* Section 2: Sticky Expanding Picture Showcase */
+        .bg-expand-card {
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bg-desc-box {
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Section 4: Smooth Gradient Mask between Text and 3D Canvas */
+        .canvas-blur-blend {
+            mask-image: linear-gradient(to right, transparent 0%, black 18%, black 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 100%);
+        }
+
+        @media (max-width: 1023px) {
+            .canvas-blur-blend {
+                mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 100%);
+            }
+        }
+
+        /* Section 5: Diagonal Arrow Sweep Transition */
+        .arrow-divider-clip {
+            clip-path: polygon(0 65%, 100% 0%, 100% 100%, 0% 100%);
+        }
+    </style>
+</head>
+
+<body id="app-body" class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Sticky Header Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <a href="#home" class="flex items-center">
+                    <img src="RC-Logo-Brown.png" alt="CK Charity Foundation Logo" class="h-12 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/220x80/2c5e50/ffffff?text=CK+Charity';">
+                </a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-700">
+                    <a href="#home" class="hover:text-brand-primary transition-colors" data-i18n="nav_home">Home</a>
+                    <a href="#about" class="hover:text-brand-primary transition-colors" data-i18n="nav_about">About
+                        Us</a>
+                    <a href="#mission" class="hover:text-brand-primary transition-colors"
+                        data-i18n="nav_mission">Mission</a>
+                    <a href="#initiatives" class="hover:text-brand-primary transition-colors"
+                        data-i18n="nav_initiatives">Initiatives</a>
+                    <a href="#contact"
+                        class="px-4 py-2 rounded-lg bg-brand-primary hover:bg-brand-dark text-white font-medium transition-colors shadow-sm"
+                        data-i18n="nav_contact">Work With Us</a>
+                </nav>
+
+                <!-- Language Toggle Button -->
+                <button onclick="toggleLanguage()"
+                    class="px-3.5 py-1.5 rounded-lg border border-brand-primary text-brand-primary hover:bg-brand-light text-xs font-semibold transition-colors flex items-center space-x-1">
+                    <span id="lang-btn-text">中文</span>
+                </button>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 bg-white border-b border-emerald-100">
+            <a href="#home"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_home">Home</a>
+            <a href="#about"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_about">About Us</a>
+            <a href="#mission"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_mission">Mission</a>
+            <a href="#initiatives"
+                class="mobile-link block px-3 py-2 rounded-md hover:bg-brand-light text-slate-700 font-medium"
+                data-i18n="nav_initiatives">Initiatives</a>
+            <a href="#contact"
+                class="mobile-link block px-3 py-2 rounded-md bg-brand-primary text-white font-medium text-center"
+                data-i18n="nav_contact">Work With Us</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ========================================================= -->
+        <!-- SECTION 1: HERO WITH DIAGONAL OPPOSING PICTURE SLIDERS    -->
+        <!-- ========================================================= -->
+        <section id="home"
+            class="scroll-mt-20 relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-brand-dark py-16 lg:py-24">
+            <!-- 4 Diagonal Slanted Picture Columns Sliding Up & Down -->
+            <div
+                class="hero-slider-wrapper absolute inset-0 grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4 px-2 opacity-65 pointer-events-auto">
+                <!-- Column 1: Slide Down -->
+                <div class="hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-down flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Community" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                            alt="Youth Mentorship" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
+                            alt="Education" class="w-full h-72 object-cover rounded-lg">
+                        <!-- Duplicate for seamless loop -->
+                        <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=800&q=80"
+                            alt="Hong Kong Community" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                            alt="Youth Mentorship" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
+                            alt="Education" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 2: Slide Up -->
+                <div class="hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-up flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=800&q=80"
+                            alt="Senior Care" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80"
+                            alt="Financial Planning" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80"
+                            alt="Support" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?auto=format&fit=crop&w=800&q=80"
+                            alt="Senior Care" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80"
+                            alt="Financial Planning" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80"
+                            alt="Support" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 3: Slide Down (Hidden on very small screens, shown on md+) -->
+                <div class="hidden md:block hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-down flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                            alt="Workshop" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+                            alt="Volunteer" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80"
+                            alt="Hope" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                            alt="Workshop" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+                            alt="Volunteer" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=800&q=80"
+                            alt="Hope" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+                <!-- Column 4: Slide Up (Hidden on very small screens, shown on md+) -->
+                <div class="hidden md:block hero-panel h-full overflow-hidden relative bg-emerald-950">
+                    <div class="animate-track-up flex flex-col gap-4">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+                            alt="Healthcare" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+                            alt="Community Gathering" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
+                            alt="Compassion" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+                            alt="Healthcare" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+                            alt="Community Gathering" class="w-full h-72 object-cover rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
+                            alt="Compassion" class="w-full h-72 object-cover rounded-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dark Vignette Overlay -->
+            <div class="absolute inset-0 bg-brand-dark/50 pointer-events-none"></div>
+
+            <!-- Frosted Blurred Glass Container Overlaying the Picture Sliders (Draft Page 1) -->
+            <div class="hero-content-box relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                <div
+                    class="bg-brand-dark/70 backdrop-blur-xl border border-white/20 rounded-3xl p-8 sm:p-12 lg:p-14 text-center text-white shadow-2xl">
+                    <span
+                        class="hero-stagger inline-block py-1.5 px-4 rounded-full bg-emerald-500/20 text-emerald-200 text-xs font-semibold tracking-wider uppercase mb-5 border border-emerald-400/30"
+                        data-i18n="hero_badge">Faith-Driven Compassion</span>
+
+                    <!-- Box 1: Headline -->
+                    <h1 class="hero-stagger text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight"
+                        data-i18n="hero_title">Serving Hong Kong with Love and Purpose.</h1>
+
+                    <!-- Box 2: Introductory Paragraph -->
+                    <p class="hero-stagger text-base sm:text-lg text-emerald-50/95 max-w-2xl mx-auto mb-8 leading-relaxed"
+                        data-i18n="hero_desc">We are a group of Hong Kongers who have been deeply blessed by this city.
+                        Having lived and worked here for years, we believe it is time to give back. Rooted in the
+                        teachings of Christ, we seek to deliver a message of love through practical service—empowering
+                        the vulnerable, serving our seniors, and building a more cohesive community.</p>
+
+                    <!-- Scripture Box -->
+                    <div
+                        class="hero-stagger bg-white/10 border border-white/15 rounded-2xl p-5 sm:p-6 max-w-2xl mx-auto mb-8">
+                        <p class="italic text-emerald-100 text-sm sm:text-base mb-1.5" data-i18n="hero_verse">"Truly I
+                            tell you, whatever you did for one of the least of these brothers and sisters of mine, you
+                            did for me."</p>
+                        <span class="text-xs uppercase tracking-widest text-emerald-300 font-semibold"
+                            data-i18n="hero_verse_ref">— Matthew 25:40</span>
+                    </div>
+
+                    <div class="hero-stagger flex flex-wrap justify-center gap-4">
+                        <a href="#about"
+                            class="px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition-all shadow-lg"
+                            data-i18n="btn_explore">Learn about our story</a>
+                        <a href="#contact"
+                            class="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold transition-all border border-white/25"
+                            data-i18n="btn_join">Join our mission</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: ABOUT US / FOUNDERS (SPLIT & EXPANDING SCROLL) -->
+        <!-- ========================================================= -->
+        <section id="about" class="scroll-mt-20 py-20 lg:py-28 bg-white border-b border-emerald-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Reorganized Top Header: Title Left (Box 3) & Intro Right -->
+                <div class="grid lg:grid-cols-12 gap-8 items-start pb-12 mb-12 border-b border-emerald-100">
+                    <div class="lg:col-span-5">
+                        <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest block mb-2"
+                            data-i18n="about_badge">Gratitude & Expertise</span>
+                        <h2 class="text-3xl sm:text-5xl font-extrabold text-brand-dark leading-tight"
+                            data-i18n="about_title">Our Story & Founders</h2>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed" data-i18n="about_subtitle">CK
+                            Charity Foundation was born out of gratitude. Our founders have spent decades living and
+                            working in Hong Kong, benefiting enormously from the stability, opportunities, and community
+                            this city offers. We believe that success is not just about what we accumulate, but what we
+                            give back.</p>
+                        <p class="text-brand-primary italic font-medium text-sm sm:text-base" data-i18n="about_footer">
+                            We are not just professionals; we are neighbours, friends, and followers of Christ who
+                            believe that faith without works is empty. We are here to serve.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Scroll-Driven Expanding Visual Showcase (Draft Pages 2 & 3) -->
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Sticky Background Navigation Tabs -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3 z-20">
+                        <button onclick="focusBackgroundCard(0)" id="bg-nav-0"
+                            class="w-full text-left p-5 rounded-2xl border-2 border-brand-primary bg-brand-light shadow-sm transition-all flex items-center justify-between">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-brand-primary block mb-1">01</span>
+                                <span class="text-lg font-bold text-brand-dark" data-i18n="about_card1_title">Financial
+                                    Background</span>
+                            </div>
+                            <span class="text-2xl">💼</span>
+                        </button>
+                        <button onclick="focusBackgroundCard(1)" id="bg-nav-1"
+                            class="w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-brand-light/50 transition-all flex items-center justify-between opacity-75">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">02</span>
+                                <span class="text-lg font-bold text-slate-700" data-i18n="about_card2_title">Education
+                                    Background</span>
+                            </div>
+                            <span class="text-2xl">📚</span>
+                        </button>
+                        <button onclick="focusBackgroundCard(2)" id="bg-nav-2"
+                            class="w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-brand-light/50 transition-all flex items-center justify-between opacity-75">
+                            <div>
+                                <span
+                                    class="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">03</span>
+                                <span class="text-lg font-bold text-slate-700" data-i18n="about_card3_title">Dental &
+                                    Healthcare Background</span>
+                            </div>
+                            <span class="text-2xl">🏥</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Column: Vertical Scrolling Picture Panels that Expand & Reveal Bottom-Left Description -->
+                    <div class="lg:col-span-8 space-y-8" id="bg-cards-container">
+                        <!-- Card 1 (Box 4) -->
+                        <div data-bg-index="0"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+                                alt="Financial Background"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (4) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">01</span>
+                                    <h3 class="text-lg font-bold text-brand-dark" data-i18n="about_card1_title">
+                                        Financial Background</h3>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed"
+                                    data-i18n="about_card1_desc">We understand the power of financial literacy and the
+                                    trap of financial insecurity.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 (Box 5) -->
+                        <div data-bg-index="1"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=80"
+                                alt="Education Background"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (5) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">02</span>
+                                    <h3 class="text-lg font-bold text-brand-dark" data-i18n="about_card2_title">
+                                        Education Background</h3>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed"
+                                    data-i18n="about_card2_desc">We know how transformative learning can be, especially
+                                    when it goes beyond textbooks.</p>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 (Box 6) -->
+                        <div data-bg-index="2"
+                            class="bg-expand-card relative rounded-3xl overflow-hidden shadow-xl h-[380px] sm:h-[440px] border border-emerald-100 group">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80"
+                                alt="Dental & Healthcare Background"
+                                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/90 via-brand-dark/30 to-transparent">
+                            </div>
+                            <!-- Bottom-Left Content Box (6) with Fade In/Out -->
+                            <div
+                                class="bg-desc-box absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-white/95 backdrop-blur-md p-6 rounded-2xl shadow-lg border border-emerald-100">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-md bg-brand-primary text-white text-xs font-bold">03</span>
+                                    <h3 class="text-lg font-bold text-brand-dark" data-i18n="about_card3_title">Dental &
+                                        Healthcare Background</h3>
+                                </div>
+                                <p class="text-slate-700 text-sm sm:text-base leading-relaxed"
+                                    data-i18n="about_card3_desc">We recognize the critical link between health, dignity,
+                                    and quality of life.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: MISSION (ENLARGING CONTAINER & 4 CORNER CARDS) -->
+        <!-- ========================================================= -->
+        <section id="mission" class="scroll-mt-20 py-20 lg:py-28 bg-brand-light/70 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Enlarging Container Box (Draft Pages 4 & 5) -->
+                <div id="mission-enlarge-box"
+                    class="bg-brand-dark rounded-[2.5rem] p-6 sm:p-10 lg:p-14 shadow-2xl border border-emerald-800/60 transition-transform duration-700">
+
+                    <!-- 3x3 Responsive Matrix: Mission Text Box ordered FIRST on mobile, Center on Desktop -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+
+                        <!-- Middle Centerpiece: Blurred Glass Mission Box (Order 1 on mobile/tablet, Order 3 on lg desktop) -->
+                        <div class="order-1 md:col-span-2 lg:order-3 lg:col-span-3 my-1 lg:my-2">
+                            <div
+                                class="bg-white/10 backdrop-blur-xl border border-white/25 rounded-3xl p-7 sm:p-10 text-center text-white shadow-2xl max-w-3xl mx-auto">
+                                <span
+                                    class="text-emerald-300 font-semibold text-xs uppercase tracking-widest block mb-2"
+                                    data-i18n="mission_badge">Our Core Purpose</span>
+                                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4" data-i18n="mission_title">Our
+                                    Mission</h2>
+                                <p class="text-emerald-50 text-base sm:text-lg leading-relaxed"
+                                    data-i18n="mission_desc">Our mission is to embody the love of Christ by addressing
+                                    both the practical and spiritual needs of Hong Kong’s marginalized and aging
+                                    populations.</p>
+                            </div>
+                        </div>
+
+                        <!-- Top-Left Corner: Keypoint 1 (Order 2 on mobile, Order 1 on lg desktop) -->
+                        <div
+                            class="order-2 lg:order-1 mission-corner-card relative rounded-2xl overflow-hidden min-h-[230px] sm:min-h-[240px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+                                alt="Deliver Love in Action"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/60 to-brand-dark/20">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-bold mb-2">01</span>
+                                <h3 class="text-lg font-bold mb-1" data-i18n="mission_item1_t">Deliver Love in Action
+                                </h3>
+                                <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed"
+                                    data-i18n="mission_item1_d">To show compassion not just in words, but through
+                                    tangible support and service.</p>
+                            </div>
+                        </div>
+
+                        <!-- Top-Center Spacer on Desktop (Order 2 on lg desktop) -->
+                        <div class="hidden lg:flex lg:order-2 items-center justify-center p-4">
+                            <div
+                                class="w-full h-full rounded-2xl border border-dashed border-emerald-500/30 flex items-center justify-center text-emerald-300/50 text-xs uppercase tracking-widest font-semibold">
+                                Faith • Hope • Love
+                            </div>
+                        </div>
+
+                        <!-- Top-Right Corner: Keypoint 2 (Order 3 on mobile, Order 2 on lg desktop) -->
+                        <div
+                            class="order-3 lg:order-2 mission-corner-card relative rounded-2xl overflow-hidden min-h-[230px] sm:min-h-[240px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                                alt="Empower the Vulnerable"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/60 to-brand-dark/20">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-bold mb-2">02</span>
+                                <h3 class="text-lg font-bold mb-1" data-i18n="mission_item2_t">Empower the Vulnerable
+                                </h3>
+                                <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed"
+                                    data-i18n="mission_item2_d">To equip individuals with knowledge and resources to
+                                    improve their lives.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Left Corner: Keypoint 3 (Order 4) -->
+                        <div
+                            class="order-4 mission-corner-card relative rounded-2xl overflow-hidden min-h-[230px] sm:min-h-[240px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
+                                alt="Bridge Gaps"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/60 to-brand-dark/20">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-bold mb-2">03</span>
+                                <h3 class="text-lg font-bold mb-1" data-i18n="mission_item3_t">Bridge Gaps</h3>
+                                <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed"
+                                    data-i18n="mission_item3_d">To use our professional expertise to fill gaps left by
+                                    conventional social services.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Center Spacer on Desktop (Order 5) -->
+                        <div class="hidden lg:flex lg:order-5 items-center justify-center p-4">
+                            <div
+                                class="w-full h-full rounded-2xl border border-dashed border-emerald-500/30 flex items-center justify-center text-emerald-300/50 text-xs uppercase tracking-widest font-semibold">
+                                Serving Hong Kong
+                            </div>
+                        </div>
+
+                        <!-- Bottom-Right Corner: Keypoint 4 (Order 6) -->
+                        <div
+                            class="order-6 mission-corner-card relative rounded-2xl overflow-hidden min-h-[230px] sm:min-h-[240px] flex flex-col justify-end p-6 shadow-lg group border border-white/15">
+                            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
+                                alt="Create Impact"
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                            <div
+                                class="absolute inset-0 bg-gradient-to-t from-brand-dark/95 via-brand-dark/60 to-brand-dark/20">
+                            </div>
+                            <div class="relative z-10 text-white">
+                                <span
+                                    class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200 text-xs font-bold mb-2">04</span>
+                                <h3 class="text-lg font-bold mb-1" data-i18n="mission_item4_t">Create Impact</h3>
+                                <p class="text-emerald-100/90 text-xs sm:text-sm leading-relaxed"
+                                    data-i18n="mission_item4_d">To give people hope and see positive, measurable change
+                                    in individuals and, ultimately, in society.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: INITIATIVES WITH INTERACTIVE 3D ENVIRONMENTS   -->
+        <!-- ========================================================= -->
+        <section id="initiatives" class="scroll-mt-20 py-20 lg:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand-primary font-semibold text-sm uppercase tracking-wider block mb-2"
+                        data-i18n="init_badge">Core Focus Areas</span>
+                    <h2 class="text-3xl font-bold text-brand-dark sm:text-4xl mb-4 tracking-tight"
+                        data-i18n="init_heading">What We Do</h2>
+                    <p class="text-slate-600 text-lg" data-i18n="init_subheading">We focus on three areas where our
+                        professional experience and faith-inspired commitment can help people build more secure,
+                        dignified futures.</p>
+                </div>
+
+                <!-- 3 Pillars Overview -->
+                <div class="grid md:grid-cols-3 gap-6 mb-10">
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_1_t">
+                            Nurturing hope</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_1_d">We work alongside
+                            people facing disadvantages, helping them overcome practical barriers and pursue meaningful
+                            goals.</p>
+                    </div>
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_2_t">
+                            Upholding dignity</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_2_d">We promote healthy
+                            ageing, helping individuals and families find information, support, and opportunities to
+                            make informed choices.</p>
+                    </div>
+                    <div
+                        class="bg-brand-light/80 border border-emerald-100 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <h3 class="text-lg font-extrabold text-brand-dark mb-2 tracking-tight" data-i18n="pillar_3_t">
+                            Equipping the next generation</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar_3_d">We help young people
+                            build practical financial skills so they can make informed decisions and plan for the
+                            future.</p>
+                    </div>
+                </div>
+
+                <!-- Call to Action Links -->
+                <div
+                    class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-8 text-sm font-medium text-brand-dark mb-12 bg-emerald-50/80 py-3.5 px-6 rounded-2xl border border-emerald-100 max-w-3xl mx-auto text-center">
+                    <a href="#contact"
+                        class="hover:text-brand-primary underline decoration-emerald-400 underline-offset-4 transition-colors"
+                        data-i18n="init_cta_1">Know someone who could use a helping hand to pursue a goal? Contact
+                        us.</a>
+                    <span class="hidden sm:inline text-emerald-300">|</span>
+                    <a href="#contact"
+                        class="hover:text-brand-primary underline decoration-emerald-400 underline-offset-4 transition-colors"
+                        data-i18n="init_cta_2">Want to support this work? Partner with us.</a>
+                </div>
+
+                <!-- Initiative Switcher Tabs -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="switchInitiative(0)" id="tab-0"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-primary text-white shadow-md">1.
+                        <span data-i18n="tab_1">Nurturing Hope</span></button>
+                    <button onclick="switchInitiative(1)" id="tab-1"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-50 text-slate-700 hover:bg-emerald-100">2.
+                        <span data-i18n="tab_2">Upholding Dignity</span></button>
+                    <button onclick="switchInitiative(2)" id="tab-2"
+                        class="px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-50 text-slate-700 hover:bg-emerald-100">3.
+                        <span data-i18n="tab_3">Equipping the Next Generation</span></button>
+                </div>
+
+                <!-- Split Card: Left Scrollable Text Details + Blurred Transition + Right Responsive 3D Environment -->
+                <div
+                    class="bg-brand-dark rounded-3xl overflow-hidden text-white shadow-2xl w-full max-w-6xl mx-auto border border-emerald-800/60">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+                        <!-- Left Text Details Column with Scroll Box for Mobile & Long Descriptions -->
+                        <div
+                            class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center relative z-10 bg-brand-dark min-w-0">
+                            <div id="initiative-info"
+                                class="custom-scrollbar max-h-[310px] sm:max-h-[360px] lg:max-h-[430px] overflow-y-auto pr-2 sm:pr-4 space-y-4 break-words">
+                                <h3 id="init-title"
+                                    class="text-xl sm:text-2xl lg:text-3xl font-bold text-emerald-300 leading-snug">1.
+                                    Nurturing Hope: Helping People Move Forward</h3>
+                                <p id="init-desc"
+                                    class="text-emerald-100/90 leading-relaxed text-sm sm:text-base whitespace-pre-line">
+                                    “Every dream deserves a chance; every person deserves a hope”. A person’s goals can
+                                    be held back by a lack of resources, guidance, or opportunity—not a lack of ability
+                                    or determination.</p>
+                                <p id="init-list-intro"
+                                    class="text-emerald-200 font-semibold text-sm sm:text-base pt-1">Our work may
+                                    include:</p>
+                                <ul id="init-list" class="space-y-2.5 text-emerald-100/90 text-sm sm:text-base pb-2">
+                                    <li class="flex items-start space-x-3"><span
+                                            class="text-emerald-400 font-bold mt-0.5">•</span><span>Supporting people
+                                            who face financial or social barriers.</span></li>
+                                </ul>
+                            </div>
+                            <div
+                                class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-emerald-300/75 lg:hidden">
+                                <span data-i18n="scroll_hint">↕ Scroll inside box to read full details</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Interactive 3D Environment with Soft Blurred Edge Transition -->
+                        <div
+                            class="lg:col-span-6 relative h-[320px] sm:h-[380px] lg:h-auto lg:min-h-[480px] w-full bg-emerald-950/60 flex flex-col overflow-hidden">
+                            <!-- Soft Blurred Gradient Bridge between Text & 3D Scene -->
+                            <div
+                                class="hidden lg:block absolute inset-y-0 -left-8 w-16 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-transparent backdrop-blur-sm z-20 pointer-events-none">
+                            </div>
+                            <div
+                                class="lg:hidden absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-brand-dark to-transparent z-20 pointer-events-none">
+                            </div>
+
+                            <!-- Three.js Canvas Container -->
+                            <div id="three-canvas-container"
+                                class="w-full h-full flex-1 cursor-grab active:cursor-grabbing relative"></div>
+
+                            <!-- Interactive Scene Label & Drag Instruction -->
+                            <div
+                                class="absolute bottom-3 right-3 left-3 sm:bottom-4 sm:right-4 sm:left-4 flex items-center justify-between gap-2 bg-brand-dark/85 backdrop-blur-md px-3.5 py-2 rounded-xl border border-white/15 text-[11px] sm:text-xs text-emerald-200 z-20 pointer-events-none">
+                                <span id="scene-3d-label" class="font-semibold truncate">3D Scene: Goal Planner & Coffee
+                                    Desk</span>
+                                <span class="opacity-75 whitespace-nowrap" data-i18n="drag_3d">Drag to rotate</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 5: PARTNER WITH US (ARROW TRANSITION & LANDSCAPE) -->
+        <!-- ========================================================= -->
+        <div class="relative bg-white pt-8">
+            <!-- Diagonal Arrow Transition Sweep (Draft Page 8) -->
+            <div class="relative h-24 sm:h-32 w-full overflow-hidden">
+                <div class="arrow-divider-clip absolute inset-0 bg-brand-light"></div>
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1440 120"
+                    preserveAspectRatio="none">
+                    <path d="M0,85 L1380,12" stroke="#2c5e50" stroke-width="3" fill="none" stroke-dasharray="10 6" />
+                    <polygon points="1380,4 1405,10 1384,22" fill="#2c5e50" />
+                </svg>
+            </div>
+        </div>
+
+        <section id="contact" class="scroll-mt-20 pb-24 pt-8 bg-brand-light relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span class="text-brand-primary font-semibold text-xs uppercase tracking-widest block mb-2"
+                        data-i18n="partner_badge">Join Our Journey</span>
+                    <h2 class="text-3xl font-bold text-brand-dark sm:text-4xl mb-4" data-i18n="contact_title">Partner
+                        with Us</h2>
+                    <p class="text-slate-600 text-lg" data-i18n="contact_subtitle">We cannot do this alone. Whether you
+                        are an individual looking to volunteer, a professional with expertise to share, or an
+                        organization seeking a partner—we would love to hear from you.</p>
+                </div>
+
+                <!-- Landscape Showcase Banner with 3 Keypoints Overlaid (Draft Page 8) -->
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-emerald-200 mb-14">
+                    <!-- Community Landscape Backdrop -->
+                    <div class="absolute inset-0">
+                        <img src="https://images.unsplash.com/photo-1536599018102-9f803c140fc1?auto=format&fit=crop&w=1600&q=80"
+                            alt="Hong Kong Community Landscape" class="w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-b from-brand-dark/80 via-brand-dark/75 to-brand-dark/90 backdrop-blur-[2px]">
+                        </div>
+                    </div>
+
+                    <!-- 3 Keypoint Cards Positioned Across the Landscape -->
+                    <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid md:grid-cols-3 gap-6 lg:gap-8">
+                        <!-- Keypoint 12: Volunteer -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    🙋‍♂️</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_vol_t">Volunteer</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_vol_d">We need
+                                    hands and hearts. Whether you can teach a financial class, visit a senior, or help
+                                    with administrative tasks, your time is valuable.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_vol">Get Involved</span>
+                        </div>
+
+                        <!-- Keypoint 13: Partner -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    🤝</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_partner_t">Partner
+                                </h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_partner_d">We are
+                                    looking for partnerships with churches and faith-based groups, relevant charity
+                                    institutions, educational institutions, and corporations with CSR goals.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_partner">Collaborate</span>
+                        </div>
+
+                        <!-- Keypoint 14: Donate -->
+                        <div
+                            class="partner-card bg-white/95 backdrop-blur-md rounded-2xl p-7 border border-white/40 shadow-xl flex flex-col justify-between hover:-translate-y-1 transition-transform">
+                            <div>
+                                <div
+                                    class="w-12 h-12 rounded-xl bg-brand-light text-brand-primary flex items-center justify-center text-2xl mb-5 shadow-inner">
+                                    💝</div>
+                                <h3 class="text-xl font-bold text-brand-dark mb-3" data-i18n="card_donate_t">Donate</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-6" data-i18n="card_donate_d">Your
+                                    financial support allows us to run our programs, purchase supplies and reach those
+                                    in need.</p>
+                            </div>
+                            <span
+                                class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full self-start"
+                                data-i18n="tag_donate">Give Hope</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Contact Card (Telephone removed per previous requirement) -->
+                <div
+                    class="bg-brand-primary text-white rounded-3xl p-8 sm:p-12 text-center max-w-4xl mx-auto shadow-xl">
+                    <h3 class="text-2xl font-bold mb-3" data-i18n="touch_title">Contact Us</h3>
+                    <p class="text-emerald-100 mb-6" data-i18n="touch_desc">Get in touch with CK Charity Foundation
+                        Limited to get involved or support our cause.</p>
+                    <div class="flex flex-wrap justify-center gap-6 text-sm font-medium">
+                        <a href="mailto:info@ckcharity.org.hk"
+                            class="bg-white/15 hover:bg-white/25 transition-colors px-7 py-3.5 rounded-xl border border-white/20 flex items-center space-x-2">
+                            <span>✉️</span>
+                            <span>Email: info@ckcharity.org.hk</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-brand-dark text-emerald-100/70 py-12 border-t border-emerald-900 text-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2">
+            <p data-i18n="footer_copy">&copy; 2026 CK Charity Foundation Limited. All rights reserved.</p>
+            <p class="text-xs sm:text-sm text-emerald-100/60" data-i18n="footer_imgReference">Images used are referenced
+                from the Unsplash Open Source Imagery Website.</p>
+            <p class="text-xs sm:text-sm text-emerald-100/60" data-i18n="footer_tax">C K Charity Foundation Limited is
+                exempt from tax under section 88 of the Inland Revenue Ordinance (No: 91/18263)</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ========================================================= */
+        /* 1. BILINGUAL CONTENT DICTIONARY (EN / ZH)                 */
+        /* ========================================================= */
+        const translations = {
+            en: {
+                nav_home: "Home",
+                nav_about: "About Us",
+                nav_mission: "Mission",
+                nav_initiatives: "Initiatives",
+                nav_contact: "Work With Us",
+                hero_badge: "Faith-Driven Compassion",
+                hero_title: "Serving Hong Kong with Love and Purpose.",
+                hero_desc: "We are a group of Hong Kongers who have been deeply blessed by this city. Having lived and worked here for years, we believe it is time to give back. Rooted in the teachings of Christ, we seek to deliver a message of love through practical service—empowering the vulnerable, serving our seniors, and building a more cohesive community.",
+                hero_verse: '"Truly I tell you, whatever you did for one of the least of these brothers and sisters of mine, you did for me."',
+                hero_verse_ref: "— Matthew 25:40",
+                btn_explore: "Learn about our story",
+                btn_join: "Join our mission",
+                about_badge: "Gratitude & Expertise",
+                about_title: "Our Story & Founders",
+                about_subtitle: "CK Charity Foundation was born out of gratitude. Our founders have spent decades living and working in Hong Kong, benefiting enormously from the stability, opportunities, and community this city offers. We believe that success is not just about what we accumulate, but what we give back.",
+                about_card1_title: "Financial Background",
+                about_card1_desc: "We understand the power of financial literacy and the trap of financial insecurity.",
+                about_card2_title: "Education Background",
+                about_card2_desc: "We know how transformative learning can be, especially when it goes beyond textbooks.",
+                about_card3_title: "Dental & Healthcare Background",
+                about_card3_desc: "We recognize the critical link between health, dignity, and quality of life.",
+                about_footer: "We are not just professionals; we are neighbours, friends, and followers of Christ who believe that faith without works is empty. We are here to serve.",
+                mission_badge: "Our Core Purpose",
+                mission_title: "Our Mission",
+                mission_desc: "Our mission is to embody the love of Christ by addressing both the practical and spiritual needs of Hong Kong’s marginalized and aging populations.",
+                mission_item1_t: "Deliver Love in Action",
+                mission_item1_d: "To show compassion not just in words, but through tangible support and service.",
+                mission_item2_t: "Empower the Vulnerable",
+                mission_item2_d: "To equip individuals with knowledge and resources to improve their lives.",
+                mission_item3_t: "Bridge Gaps",
+                mission_item3_d: "To use our professional expertise (finance, education, health) to fill gaps left by conventional social services.",
+                mission_item4_t: "Create Impact",
+                mission_item4_d: "To give people hope and see positive, measurable change in individuals and, ultimately, in society.",
+                init_badge: "Core Focus Areas",
+                init_heading: "What We Do",
+                init_subheading: "We focus on three areas where our professional experience and faith-inspired commitment can help people build more secure, dignified futures.",
+                pillar_1_t: "Nurturing hope",
+                pillar_1_d: "We work alongside people facing disadvantages, helping them overcome practical barriers and pursue meaningful goals.",
+                pillar_2_t: "Upholding dignity",
+                pillar_2_d: "We promote healthy ageing, helping individuals and families find information, support, and opportunities to make informed choices.",
+                pillar_3_t: "Equipping the next generation",
+                pillar_3_d: "We help young people build practical financial skills so they can make informed decisions and plan for the future.",
+                init_cta_1: "Know someone who could use a helping hand to pursue a goal? Contact us.",
+                init_cta_2: "Want to support this work? Partner with us.",
+                tab_1: "Nurturing Hope",
+                tab_2: "Upholding Dignity",
+                tab_3: "Equipping the Next Generation",
+                scroll_hint: "↕ Scroll inside box to read full details",
+                drag_3d: "Drag to rotate",
+                partner_badge: "Join Our Journey",
+                contact_title: "Partner with Us",
+                contact_subtitle: "We cannot do this alone. Whether you are an individual looking to volunteer, a professional with expertise to share, or an organization seeking a partner—we would love to hear from you.",
+                card_vol_t: "Volunteer",
+                card_vol_d: "We need hands and hearts. Whether you can teach a financial class, visit a senior, or help with administrative tasks, your time is valuable.",
+                tag_vol: "Get Involved",
+                card_partner_t: "Partner",
+                card_partner_d: "We are looking for partnerships with churches and faith-based groups, relevant charity institutions, educational institutions, and corporations with CSR goals.",
+                tag_partner: "Collaborate",
+                card_donate_t: "Donate",
+                card_donate_d: "Your financial support allows us to run our programs, purchase supplies and reach those in need.",
+                tag_donate: "Give Hope",
+                touch_title: "Contact Us",
+                touch_desc: "Get in touch with CK Charity Foundation Limited to get involved or support our cause.",
+                footer_copy: "© 2026 CK Charity Foundation Limited. All rights reserved.",
+                footer_imgReference: "Images used are referenced from the Unsplash Open Source Imagery Website.",
+                footer_tax: "C K Charity Foundation Limited is exempt from tax under section 88 of the Inland Revenue Ordinance (No: 91/18263)"
+            },
+            zh: {
+                nav_home: "首頁",
+                nav_about: "關於我們",
+                nav_mission: "使命",
+                nav_initiatives: "服務項目",
+                nav_contact: "與我們同行",
+                hero_badge: "基督信仰與實際服務",
+                hero_title: "以愛與使命服侍香港",
+                hero_desc: "我們是一群土生土長的香港人，多年來深深感受到這座城市給予我們的恩惠。在這裏生活和工作多年，我們相信現在是回饋社會的時候。我們以基督的教導為根基，透過實際的服務傳遞愛的訊息——扶助弱勢、關顧長者，並建立更凝聚的社群。",
+                hero_verse: "「我實在告訴你們，這些事你們既做在我這弟兄中一個最小的身上，就是做在我身上了。」",
+                hero_verse_ref: "— 馬太福音 25:40",
+                btn_explore: "了解我們的故事",
+                btn_join: "加入我們的使命",
+                about_badge: "感恩與專業",
+                about_title: "我們的故事與創辦人",
+                about_subtitle: "CK慈善基金源於一份感恩的心。我們的創辦人在香港生活和工作數十載，從這座城市所給予的穩定、機遇和社群中獲益良多。我們深信，成功不僅在於我們累積了什麼，更在於我們回饋了什麼。",
+                about_card1_title: "金融背景",
+                about_card1_desc: "我們深知理財教育的力量，也明白財務不安全的困境。",
+                about_card2_title: "教育背景",
+                about_card2_desc: "我們了解學習如何改變生命，尤其是超越課本的學習。",
+                about_card3_title: "牙科及醫療背景",
+                about_card3_desc: "我們認同健康、尊嚴與生活質素之間的密切關係。",
+                about_footer: "我們不只是專業人士，更是鄰舍、朋友，以及跟隨基督的信徒，深信「信心沒有行為是死的」。我們在此，是為了服侍。",
+                mission_badge: "核心使命",
+                mission_title: "我們的使命",
+                mission_desc: "我們的使命是透過回應香港弱勢社群及長者的實際與心靈需要，體現基督的愛。",
+                mission_item1_t: "以行動傳遞愛",
+                mission_item1_d: "不只在言語上，更透過實際的支持與服務展現關懷。",
+                mission_item2_t: "扶助弱勢",
+                mission_item2_d: "裝備個人所需的知識與資源，改善他們的生活。",
+                mission_item3_t: "填補缺口",
+                mission_item3_d: "運用我們的專業知識（金融、教育、健康），填補傳統社會服務未能覆蓋的範疇。",
+                mission_item4_t: "創造影響",
+                mission_item4_d: "給予人希望，並在個人生命以至社會層面，帶來正面而可衡量的改變。",
+                init_badge: "核心範疇",
+                init_heading: "我們的工作",
+                init_subheading: "我們聚焦三大範疇，結合專業經驗與信仰所啟發的關懷，幫助更多人建立更穩妥、更有尊嚴的未來。",
+                pillar_1_t: "孕育希望",
+                pillar_1_d: "與面對困難的人同行，協助他們克服實際障礙，追尋有意義的目標。",
+                pillar_2_t: "維護尊嚴",
+                pillar_2_d: "推廣健康老齡化，協助個人及家庭獲取資訊與支援，並把握作出知情選擇的機會。",
+                pillar_3_t: "裝備下一代",
+                pillar_3_d: "培養年輕人的實用理財能力，幫助他們作出明智決定，為未來作好規劃。",
+                init_cta_1: "認識有人懷抱目標，正需要一臂之力？請聯絡我們。",
+                init_cta_2: "希望支持這項工作？歡迎與我們攜手。",
+                tab_1: "孕育希望",
+                tab_2: "維護尊嚴",
+                tab_3: "裝備下一代",
+                scroll_hint: "↕ 上下捲動閱讀完整內容",
+                drag_3d: "拖曳旋轉 3D",
+                partner_badge: "與我們同行",
+                contact_title: "與我們攜手",
+                contact_subtitle: "我們無法單靠自己完成這一切。無論你是希望成為義工的個人、願意分享專業知識的專才，還是尋求合作夥伴的機構——我們都期待與你聯絡。",
+                card_vol_t: "成為義工",
+                card_vol_d: "我們需要你一雙願意服侍的手和一顆心。無論你能教授理財課程、探訪長者，還是協助行政工作，你的時間都十分寶貴。",
+                tag_vol: "積極參與",
+                card_partner_t: "成為夥伴",
+                card_partner_d: "我們正尋找教會及信仰群體、相關慈善機構、教育機構及致力履行企業社會責任的公司合作。",
+                tag_partner: "攜手合作",
+                card_donate_t: "捐款支持",
+                card_donate_d: "你的經濟支持讓我們得以推行各項計劃、購買物資，並接觸有需要的人。",
+                tag_donate: "傳遞希望",
+                touch_title: "聯絡我們",
+                touch_desc: "歡迎隨時與CK慈善基金有限公司聯絡，參與或支持我們的服務。",
+                footer_copy: "© 2026 CK慈善基金有限公司。版權所有。",
+                footer_imgReference: "文中使用的圖片取自 Unsplash 開放圖庫網站。",
+                footer_tax: "C K Charity Foundation Limited 根據《稅務條例》第 88 條獲豁免繳稅（編號：91/18263）"
+            }
+        };
+
+        const initiativeData = {
+            en: [
+                {
+                    title: "1. Nurturing Hope: Helping People Move Forward",
+                    desc: "“Every dream deserves a chance; every person deserves a hope”. A person’s goals can be held back by a lack of resources, guidance, or opportunity—not a lack of ability or determination.\n\nWe aim to help people facing disadvantage take practical steps towards realistic, meaningful goals. Rather than offering help without a clear purpose, we seek to identify and address specific barriers that stand between a person and their next step.",
+                    listIntro: "Our work may include:",
+                    list: [
+                        "Supporting people who face financial or social barriers.",
+                        "Identifying practical obstacles to a person’s goal.",
+                        "Connecting people with resources, mentorship, and opportunities."
+                    ],
+                    sceneLabel: "3D Environment: Goal Notebook, Coffee & Planning Desk"
+                },
+                {
+                    title: "2. Upholding Dignity: Supporting Healthy Ageing",
+                    desc: "Healthy ageing is about more than living longer. It means having the support and opportunities to maintain wellbeing, stay active and connected, and live with as much independence and choice as possible throughout life.\n\nOlder adults’ wellbeing is shaped by many interconnected factors, including physical and mental health, cognitive and oral health, and social connection. When illness affects an individual or their family, support may also mean help navigating its practical and emotional impact.\n\nWe aim to help older adults and their families make informed choices and find appropriate support, so that people can live with dignity at every stage of life.",
+                    listIntro: "Our planned work includes:",
+                    list: [
+                        "Community activities and workshops that promote wellbeing, social participation, and social connection.",
+                        "Clear, accessible information about healthy ageing and health concerns, with guidance on seeking professional advice.",
+                        "Practical and emotional support for people affected by serious illness, including cancer and neurodegenerative conditions, as well as their families and caregivers."
+                    ],
+                    sceneLabel: "3D Environment: Caring for the Elderly & Mobility Support"
+                },
+                {
+                    title: "3. Equipping the Next Generation: Practical Financial Skills",
+                    desc: "Many young people reach adulthood without enough opportunities to practise everyday money-management skills. We aim to make financial learning practical, relevant, and accessible, particularly for young people facing financial pressure or social isolation.",
+                    listIntro: "Our planned work includes:",
+                    list: [
+                        "Workshops on budgeting, saving, and borrowing safely.",
+                        "Mentoring for young adults and families facing financial hardship.",
+                        "Conversations about responsible use of money, generosity, and financial wellbeing."
+                    ],
+                    sceneLabel: "3D Environment: Classroom Financial Chart & Mentorship Desk"
+                }
+            ],
+            zh: [
+                {
+                    title: "1. 孕育希望：助人邁步向前",
+                    desc: "「每個夢想都值得一個機會；每個人都值得懷抱希望。」\n有時候，阻礙一個人實現目標的，並非能力或決心不足，而是缺乏資源、指引或機會。\n\n我們希望協助面對困難的人，踏出切實可行的步伐，朝有意義的目標邁進。我們不會漫無目的地提供援助，而是希望了解並解決阻礙他們邁出下一步的實際困難。",
+                    listIntro: "我們的工作包括：",
+                    list: [
+                        "支援面對經濟或社會障礙的人士。",
+                        "協助找出實現個人目標時遇到的實際困難。",
+                        "協助連繫所需資源、指引或機會。"
+                    ],
+                    sceneLabel: "3D 場景：目標規劃筆記本與咖啡桌"
+                },
+                {
+                    title: "2. 維護尊嚴：支持健康老齡化",
+                    desc: "健康老齡化不只是活得長久，更是在人生不同階段獲得所需的支援與機會，維持身心健康、保持活躍及與人連繫，並盡可能保有自主能力和選擇。\n\n長者的身心健康受許多相互關連的因素影響，包括身體及心理健康、認知與口腔健康，以及社交連繫。當個人或家人受到疾病影響時，支援亦包括協助他們應對疾病帶來的實際困難與情緒影響。\n\n我們希望協助長者及其家人作出知情選擇，並尋找合適的支援，讓每個人在人生不同階段都能活得有尊嚴。",
+                    listIntro: "我們計劃推行的工作包括：",
+                    list: [
+                        "舉辦促進身心健康、社會參與及人際連繫的社區活動與工作坊。",
+                        "提供清晰易明的健康老齡化及健康議題資訊，並指引大家如何尋求專業意見。",
+                        "為受嚴重疾病影響的人士及其家人和照顧者，提供實際及情緒支援，包括癌症及神經退化性疾病患者。"
+                    ],
+                    sceneLabel: "3D 場景：關顧長者與行動輔助支援"
+                },
+                {
+                    title: "3. 裝備下一代：培養實用理財能力",
+                    desc: "許多年輕人在成年後，仍缺乏足夠機會學習和實踐日常理財技能。我們希望讓理財教育更實用、貼近生活並容易接觸，尤其關注面對經濟壓力或社交孤立的年輕人。",
+                    listIntro: "我們計劃推行的工作包括：",
+                    list: [
+                        "舉辦有關制定預算、儲蓄及安全借貸的工作坊。",
+                        "為年輕人及面對經濟困難的家庭提供師友支援。",
+                        "探討如何負責任地運用金錢、實踐慷慨分享，以及促進財務健康。"
+                    ],
+                    sceneLabel: "3D 場景：理財教育課室與成長圖表白板"
+                }
+            ]
+        };
+
+        let currentLang = 'en';
+        let currentInitiativeIndex = 0;
+
+        /* ========================================================= */
+        /* 2. THREE.JS INTERACTIVE 3D ENVIRONMENTS FOR INITIATIVES   */
+        /* ========================================================= */
+        let scene, camera, renderer, currentGroup;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let targetRotationY = 0.4;
+        let targetRotationX = 0.25;
+
+        function updateCameraForViewport(width, height) {
+            if (!camera) return;
+            camera.aspect = width / height;
+            // Pull camera slightly further back on narrow mobile viewports so entire 3D model fits cleanly
+            if (width < 480) {
+                camera.position.set(0, 3.8, 9.6);
+            } else if (width < 768) {
+                camera.position.set(0, 3.5, 8.6);
+            } else {
+                camera.position.set(0, 3.2, 7.5);
+            }
+            camera.lookAt(0, 0.7, 0);
+            camera.updateProjectionMatrix();
+        }
+
+        function initThreeJS() {
+            const container = document.getElementById('three-canvas-container');
+            if (!container) return;
+
+            scene = new THREE.Scene();
+
+            const width = container.clientWidth || 360;
+            const height = container.clientHeight || 320;
+            camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+            updateCameraForViewport(width, height);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+
+            // Lighting setup
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xfffbeb, 0.9);
+            dirLight.position.set(5, 8, 6);
+            scene.add(dirLight);
+
+            const rimLight = new THREE.DirectionalLight(0x6ee7b7, 0.45);
+            rimLight.position.set(-5, 4, -5);
+            scene.add(rimLight);
+
+            // Pointer & Touch Rotation Controls
+            const domEl = renderer.domElement;
+            domEl.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+            window.addEventListener('mouseup', () => { isDragging = false; });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - previousMousePosition.x;
+                const deltaY = e.clientY - previousMousePosition.y;
+                targetRotationY += deltaX * 0.01;
+                targetRotationX = Math.max(-0.4, Math.min(0.75, targetRotationX + deltaY * 0.008));
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            domEl.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', () => { isDragging = false; });
+            domEl.addEventListener('touchmove', (e) => {
+                if (!isDragging || e.touches.length !== 1) return;
+                const deltaX = e.touches[0].clientX - previousMousePosition.x;
+                const deltaY = e.touches[0].clientY - previousMousePosition.y;
+                targetRotationY += deltaX * 0.012;
+                targetRotationX = Math.max(-0.4, Math.min(0.75, targetRotationX + deltaY * 0.008));
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+
+            // Responsive Resize Handler
+            window.addEventListener('resize', () => {
+                if (!container || !renderer || !camera) return;
+                const w = container.clientWidth || 360;
+                const h = container.clientHeight || 320;
+                updateCameraForViewport(w, h);
+                renderer.setSize(w, h);
+            });
+
+            build3DScene(currentInitiativeIndex);
+            animate3D();
+        }
+
+        // Helper: Generate crisp canvas texture for 3D notebook & classroom whiteboard
+        function createLabelTexture(heading, lines, bgColor, textColor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Subtle border & ruled lines
+            ctx.strokeStyle = textColor;
+            ctx.lineWidth = 10;
+            ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+            ctx.fillStyle = textColor;
+            ctx.font = 'bold 42px sans-serif';
+            ctx.fillText(heading, 48, 95);
+
+            ctx.font = '26px sans-serif';
+            lines.forEach((line, idx) => {
+                ctx.fillText(line, 48, 175 + idx * 64);
+            });
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        function build3DScene(index) {
+            if (!scene) return;
+            if (currentGroup) {
+                scene.remove(currentGroup);
+            }
+            currentGroup = new THREE.Group();
+
+            if (index === 0) {
+                /* SCENE 1: Nurturing Hope (Goal Notebook, Sticky Notes & Coffee Cup on Warm Desk) */
+                const deskGeo = new THREE.BoxGeometry(5.6, 0.22, 3.8);
+                const deskMat = new THREE.MeshStandardMaterial({ color: 0xb07d56, roughness: 0.6 });
+                const desk = new THREE.Mesh(deskGeo, deskMat);
+                desk.position.y = -0.11;
+                currentGroup.add(desk);
+
+                const goalTex = createLabelTexture('MY GOALS', [
+                    '1. Build Skills & Confidence',
+                    '2. Overcome Barriers',
+                    '3. Mentorship Guidance',
+                    '4. Step Forward Today'
+                ], '#fffdf9', '#2c5e50');
+
+                // Open Spiral Notebook
+                const notebookGeo = new THREE.BoxGeometry(2.3, 0.12, 2.9);
+                const notebookMat = new THREE.MeshStandardMaterial({ map: goalTex, roughness: 0.4 });
+                const notebook = new THREE.Mesh(notebookGeo, notebookMat);
+                notebook.position.set(-0.2, 0.06, 0.2);
+                notebook.rotation.y = -0.18;
+                currentGroup.add(notebook);
+
+                // Spiral Rings
+                const ringMat = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.7, roughness: 0.3 });
+                for (let i = -1.1; i <= 1.1; i += 0.25) {
+                    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.02, 8, 16), ringMat);
+                    ring.position.set(-1.32, 0.12, 0.2 + i);
+                    ring.rotation.y = Math.PI / 2 - 0.18;
+                    currentGroup.add(ring);
+                }
+
+                // Colorful Sticky Notes
+                const pinkNote = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.75, 0.03, 0.75),
+                    new THREE.MeshStandardMaterial({ color: 0xf472b6 })
+                );
+                pinkNote.position.set(1.15, 0.13, 0.1);
+                pinkNote.rotation.y = 0.25;
+                currentGroup.add(pinkNote);
+
+                const mintNote = new THREE.Mesh(
+                    new THREE.BoxGeometry(0.75, 0.03, 0.75),
+                    new THREE.MeshStandardMaterial({ color: 0x6ee7b7 })
+                );
+                mintNote.position.set(1.1, 0.15, 0.65);
+                mintNote.rotation.y = -0.15;
+                currentGroup.add(mintNote);
+
+                // Glass Coffee Mug
+                const cupGroup = new THREE.Group();
+                const cupBody = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.42, 0.34, 0.85, 24),
+                    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.7, roughness: 0.1 })
+                );
+                cupBody.position.y = 0.425;
+                cupGroup.add(cupBody);
+
+                const coffeeLiquid = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.38, 0.32, 0.65, 24),
+                    new THREE.MeshStandardMaterial({ color: 0x3e2214, roughness: 0.2 })
+                );
+                coffeeLiquid.position.y = 0.35;
+                cupGroup.add(coffeeLiquid);
+
+                const handle = new THREE.Mesh(
+                    new THREE.TorusGeometry(0.22, 0.04, 10, 20),
+                    new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+                );
+                handle.position.set(0.42, 0.45, 0);
+                cupGroup.add(handle);
+
+                cupGroup.position.set(-1.6, 0, -0.9);
+                currentGroup.add(cupGroup);
+
+            } else if (index === 1) {
+                /* SCENE 2: Upholding Dignity (Caregiver Assisting Elderly Person with Mobility Walker) */
+                // Warm Living Room Floor & Woven Area Rug
+                const floor = new THREE.Mesh(
+                    new THREE.BoxGeometry(5.8, 0.18, 4.4),
+                    new THREE.MeshStandardMaterial({ color: 0xc29b70, roughness: 0.7 })
+                );
+                floor.position.y = -0.09;
+                currentGroup.add(floor);
+
+                const rug = new THREE.Mesh(
+                    new THREE.BoxGeometry(3.8, 0.04, 2.8),
+                    new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.9 })
+                );
+                rug.position.set(0, 0.02, 0.1);
+                currentGroup.add(rug);
+
+                // Cozy Armchair on the right side
+                const chairGroup = new THREE.Group();
+                const chairMat = new THREE.MeshStandardMaterial({ color: 0xd6ccc2, roughness: 0.85 });
+                const seat = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.45, 1.1), chairMat);
+                seat.position.y = 0.28;
+                chairGroup.add(seat);
+                const backrest = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.1, 1.1), chairMat);
+                backrest.position.set(0.42, 0.65, 0);
+                chairGroup.add(backrest);
+                const armL = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.65, 0.22), chairMat);
+                armL.position.set(0, 0.38, 0.48);
+                chairGroup.add(armL);
+                const armR = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.65, 0.22), chairMat);
+                armR.position.set(0, 0.38, -0.48);
+                chairGroup.add(armR);
+                chairGroup.position.set(1.85, 0.02, 0.4);
+                currentGroup.add(chairGroup);
+
+                // Indoor Potted Plant in background corner
+                const pot = new THREE.Mesh(
+                    new THREE.CylinderGeometry(0.26, 0.2, 0.42, 16),
+                    new THREE.MeshStandardMaterial({ color: 0x334155 })
+                );
+                pot.position.set(1.9, 0.21, -1.35);
+                currentGroup.add(pot);
+                const foliage = new THREE.Mesh(
+                    new THREE.DodecahedronGeometry(0.45, 1),
+                    new THREE.MeshStandardMaterial({ color: 0x2c5e50, roughness: 0.7 })
+                );
+                foliage.position.set(1.9, 0.72, -1.35);
+                currentGroup.add(foliage);
+
+                // Metallic Mobility Walker Frame in Front of Elderly Person
+                const walkerGroup = new THREE.Group();
+                const chromeMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.75, roughness: 0.25 });
+                const gripMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+
+                const legPositions = [
+                    { x: -0.42, z: -0.32 },
+                    { x: 0.42, z: -0.32 },
+                    { x: -0.42, z: 0.32 },
+                    { x: 0.42, z: 0.32 }
+                ];
+                legPositions.forEach((lp, i) => {
+                    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 1.12, 12), chromeMat);
+                    leg.position.set(lp.x, 0.56, lp.z);
+                    walkerGroup.add(leg);
+                    // Front wheels
+                    if (lp.z > 0) {
+                        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 16), gripMat);
+                        wheel.rotation.z = Math.PI / 2;
+                        wheel.position.set(lp.x, 0.08, lp.z);
+                        walkerGroup.add(wheel);
+                    }
+                });
+
+                // Side handles & front crossbars
+                [-0.42, 0.42].forEach(sideX => {
+                    const topRail = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.68, 12), gripMat);
+                    topRail.rotation.x = Math.PI / 2;
+                    topRail.position.set(sideX, 1.12, 0);
+                    walkerGroup.add(topRail);
+                });
+                const frontBarTop = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.86, 12), gripMat);
+                frontBarTop.rotation.z = Math.PI / 2;
+                frontBarTop.position.set(0, 0.96, 0.32);
+                walkerGroup.add(frontBarTop);
+
+                const frontBarMid = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.86, 12), chromeMat);
+                frontBarMid.rotation.z = Math.PI / 2;
+                frontBarMid.position.set(0, 0.62, 0.32);
+                walkerGroup.add(frontBarMid);
+
+                walkerGroup.position.set(0.22, 0.04, 0.42);
+                currentGroup.add(walkerGroup);
+
+                // Elderly Person Character (Slightly hunched forward, holding walker)
+                const seniorGroup = new THREE.Group();
+                const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.5 });
+                const whiteHairMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 });
+                const cardiganMat = new THREE.MeshStandardMaterial({ color: 0xe7d8c9, roughness: 0.8 });
+                const slacksMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.8 });
+
+                // Legs
+                [-0.14, 0.14].forEach(lx => {
+                    const sLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.88, 14), slacksMat);
+                    sLeg.position.set(lx, 0.44, 0);
+                    seniorGroup.add(sLeg);
+                });
+
+                // Torso (gently leaning forward toward walker)
+                const sTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.26, 0.82, 16), cardiganMat);
+                sTorso.position.set(0, 1.22, 0.08);
+                sTorso.rotation.x = 0.22;
+                seniorGroup.add(sTorso);
+
+                // Head & Silver Hair Bun
+                const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), skinMat);
+                sHead.position.set(0, 1.76, 0.22);
+                seniorGroup.add(sHead);
+
+                const sHair = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), whiteHairMat);
+                sHair.position.set(0, 1.81, 0.17);
+                seniorGroup.add(sHair);
+
+                // Arms reaching forward onto walker handles
+                [-0.28, 0.28].forEach(ax => {
+                    const sArm = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.62, 12), cardiganMat);
+                    sArm.position.set(ax, 1.32, 0.34);
+                    sArm.rotation.x = 0.78;
+                    seniorGroup.add(sArm);
+                });
+
+                seniorGroup.position.set(0.22, 0.04, -0.18);
+                currentGroup.add(seniorGroup);
+
+                // Caregiver Character Standing Beside & Supporting Senior's Arm
+                const caregiverGroup = new THREE.Group();
+                const scrubsMat = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: 0.6 }); // Soft sky-blue caregiver tunic
+                const navyPantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+                const blondeHairMat = new THREE.MeshStandardMaterial({ color: 0xd4a373, roughness: 0.6 });
+
+                // Caregiver Legs
+                [-0.14, 0.14].forEach(cx => {
+                    const cLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.08, 0.96, 14), navyPantsMat);
+                    cLeg.position.set(cx, 0.48, 0);
+                    caregiverGroup.add(cLeg);
+                });
+
+                // Caregiver Torso (leaning in attentively toward senior)
+                const cTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.24, 0.9, 16), scrubsMat);
+                cTorso.position.set(0, 1.36, 0.04);
+                cTorso.rotation.z = -0.14;
+                cTorso.rotation.x = 0.14;
+                caregiverGroup.add(cTorso);
+
+                // Caregiver Head & Ponytail
+                const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.21, 20, 20), skinMat);
+                cHead.position.set(0.08, 1.98, 0.12);
+                caregiverGroup.add(cHead);
+
+                const cHair = new THREE.Mesh(new THREE.SphereGeometry(0.215, 20, 20), blondeHairMat);
+                cHair.position.set(0.05, 2.02, 0.06);
+                caregiverGroup.add(cHair);
+
+                const ponytail = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.35, 12), blondeHairMat);
+                ponytail.position.set(-0.08, 1.92, -0.14);
+                ponytail.rotation.x = -0.4;
+                caregiverGroup.add(ponytail);
+
+                // Caregiver Supporting Arm gently holding senior's arm
+                const supportArm = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.055, 0.68, 12), scrubsMat);
+                supportArm.position.set(0.34, 1.46, 0.22);
+                supportArm.rotation.z = -0.58;
+                supportArm.rotation.x = 0.45;
+                caregiverGroup.add(supportArm);
+
+                caregiverGroup.position.set(-0.48, 0.04, -0.15);
+                currentGroup.add(caregiverGroup);
+
+            } else {
+                /* SCENE 3: Equipping the Next Generation (Classroom Financial Chart & Growth) */
+                const deskGeo = new THREE.BoxGeometry(5.6, 0.22, 3.8);
+                const deskMat = new THREE.MeshStandardMaterial({ color: 0xb07d56, roughness: 0.6 });
+                const desk = new THREE.Mesh(deskGeo, deskMat);
+                desk.position.y = -0.11;
+                currentGroup.add(desk);
+
+                const boardTex = createLabelTexture('SMART FINANCE', [
+                    '1. Monthly Budgeting',
+                    '2. Safe Saving Habits',
+                    '3. Avoid Debt Traps',
+                    '4. Generosity & Ethics'
+                ], '#ffffff', '#1b3b32');
+
+                const easelGroup = new THREE.Group();
+
+                const legMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+                const leftLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.7, 10), legMat);
+                leftLeg.position.set(-0.9, 1.3, 0);
+                leftLeg.rotation.z = -0.12;
+                easelGroup.add(leftLeg);
+
+                const rightLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.7, 10), legMat);
+                rightLeg.position.set(0.9, 1.3, 0);
+                rightLeg.rotation.z = 0.12;
+                easelGroup.add(rightLeg);
+
+                const board = new THREE.Mesh(
+                    new THREE.BoxGeometry(2.1, 1.8, 0.08),
+                    new THREE.MeshStandardMaterial({ map: boardTex })
+                );
+                board.position.set(0, 1.75, 0.08);
+                board.rotation.x = -0.1;
+                easelGroup.add(board);
+
+                easelGroup.position.set(-0.6, 0, -0.7);
+                easelGroup.rotation.y = 0.25;
+                currentGroup.add(easelGroup);
+
+                const barHeights = [0.45, 0.85, 1.3, 1.85];
+                const barColors = [0x6ee7b7, 0x34d399, 0x10b981, 0x059669];
+                barHeights.forEach((h, i) => {
+                    const bar = new THREE.Mesh(
+                        new THREE.BoxGeometry(0.36, h, 0.36),
+                        new THREE.MeshStandardMaterial({ color: barColors[i], roughness: 0.3 })
+                    );
+                    bar.position.set(0.75 + i * 0.48, h / 2, 0.55);
+                    currentGroup.add(bar);
+                });
+
+                const coinMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.6, roughness: 0.25 });
+                for (let c = 0; c < 5; c++) {
+                    const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.07, 20), coinMat);
+                    coin.position.set(1.4, 0.04 + c * 0.08, -0.45);
+                    currentGroup.add(coin);
+                }
+            }
+
+            // Entrance pop-in animation using Anime.js
+            currentGroup.scale.set(0.85, 0.85, 0.85);
+            scene.add(currentGroup);
+            if (typeof anime !== 'undefined') {
+                anime({
+                    targets: currentGroup.scale,
+                    x: 1,
+                    y: 1,
+                    z: 1,
+                    duration: 650,
+                    easing: 'easeOutElastic(1, .75)'
+                });
+            }
+        }
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+            if (currentGroup) {
+                if (!isDragging) {
+                    targetRotationY += 0.0035; // Gentle automatic turntable rotation
+                }
+                currentGroup.rotation.y += (targetRotationY - currentGroup.rotation.y) * 0.08;
+                currentGroup.rotation.x += (targetRotationX - currentGroup.rotation.x) * 0.08;
+            }
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        /* ========================================================= */
+        /* 3. UI INTERACTIONS, LANGUAGE SWITCH & ANIME.JS TRANSITIONS */
+        /* ========================================================= */
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            document.getElementById('lang-btn-text').innerText = currentLang === 'en' ? '中文' : 'English';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+
+            switchInitiative(currentInitiativeIndex);
+        }
+
+        function switchInitiative(index) {
+            currentInitiativeIndex = index;
+
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`tab-${i}`);
+                if (i === index) {
+                    btn.className = "px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-brand-primary text-white shadow-md";
+                } else {
+                    btn.className = "px-6 py-3 rounded-xl font-semibold text-sm transition-all bg-emerald-50 text-slate-700 hover:bg-emerald-100";
+                }
+            }
+
+            const data = initiativeData[currentLang][index];
+            const infoEl = document.getElementById('initiative-info');
+
+            if (typeof anime !== 'undefined') {
+                anime({
+                    targets: infoEl,
+                    opacity: [0, 1],
+                    translateY: [12, 0],
+                    duration: 450,
+                    easing: 'easeOutQuad'
+                });
+            }
+
+            document.getElementById('init-title').innerText = data.title;
+            document.getElementById('init-desc').innerText = data.desc;
+            document.getElementById('init-list-intro').innerText = data.listIntro;
+            document.getElementById('scene-3d-label').innerText = data.sceneLabel;
+
+            const listEl = document.getElementById('init-list');
+            listEl.innerHTML = data.list.map(item => `<li class="flex items-start space-x-3"><span class="text-emerald-400 font-bold mt-0.5">•</span><span>${item}</span></li>`).join('');
+
+            if (scene) {
+                build3DScene(index);
+            }
+        }
+
+        // Section 2: Interactive Background Card Focus & Scroll Fade-In/Out (Draft Pages 2 & 3)
+        function focusBackgroundCard(index) {
+            const cards = document.querySelectorAll('.bg-expand-card');
+            if (cards[index]) {
+                cards[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function setupScrollAnimations() {
+            // Hero Stagger Entrance with Anime.js
+            if (typeof anime !== 'undefined') {
+                anime({
+                    targets: '.hero-stagger',
+                    opacity: [0, 1],
+                    translateY: [24, 0],
+                    delay: anime.stagger(120, { start: 150 }),
+                    duration: 800,
+                    easing: 'easeOutExpo'
+                });
+            }
+
+            // Section 2: IntersectionObserver for Expanding Picture Cards & Fading Bottom-Left Descriptions
+            const bgCards = document.querySelectorAll('.bg-expand-card');
+            const bgObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const idx = parseInt(entry.target.getAttribute('data-bg-index'));
+                    const descBox = entry.target.querySelector('.bg-desc-box');
+                    const navBtn = document.getElementById(`bg-nav-${idx}`);
+
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                        // Picture is fully focused/expanded -> Fade in bottom-left description
+                        entry.target.classList.add('ring-4', 'ring-brand-primary/30');
+                        if (descBox) {
+                            descBox.style.opacity = '1';
+                            descBox.style.transform = 'translateY(0)';
+                        }
+                        if (navBtn) {
+                            navBtn.className = "w-full text-left p-5 rounded-2xl border-2 border-brand-primary bg-brand-light shadow-md transition-all flex items-center justify-between opacity-100 scale-[1.02]";
+                        }
+                    } else {
+                        // Picture is scrolled away or not yet expanded -> Fade out description smoothly
+                        entry.target.classList.remove('ring-4', 'ring-brand-primary/30');
+                        if (descBox) {
+                            descBox.style.opacity = '0.25';
+                            descBox.style.transform = 'translateY(14px)';
+                        }
+                        if (navBtn) {
+                            navBtn.className = "w-full text-left p-5 rounded-2xl border border-slate-200 bg-white hover:bg-brand-light/50 transition-all flex items-center justify-between opacity-70 scale-100";
+                        }
+                    }
+                });
+            }, { threshold: [0.2, 0.5, 0.8] });
+
+            bgCards.forEach(card => bgObserver.observe(card));
+
+            // Section 3: Enlarge Mission Box on Scroll & Stagger 4 Corner Cards (Draft Pages 4 & 5)
+            const missionBox = document.getElementById('mission-enlarge-box');
+            if (missionBox) {
+                const missionObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            missionBox.style.transform = 'scale(1)';
+                            missionBox.style.opacity = '1';
+                            if (typeof anime !== 'undefined' && !missionBox.dataset.animated) {
+                                missionBox.dataset.animated = 'true';
+                                anime({
+                                    targets: '.mission-corner-card',
+                                    opacity: [0, 1],
+                                    scale: [0.92, 1],
+                                    delay: anime.stagger(130),
+                                    duration: 750,
+                                    easing: 'easeOutCubic'
+                                });
+                            }
+                        } else {
+                            missionBox.style.transform = 'scale(0.94)';
+                        }
+                    });
+                }, { threshold: 0.25 });
+                missionObserver.observe(missionBox);
+            }
+
+            // Section 5: Animate Partner Cards along the Arrow Sweep
+            const contactSection = document.getElementById('contact');
+            if (contactSection && typeof anime !== 'undefined') {
+                const partnerObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting && !contactSection.dataset.animated) {
+                            contactSection.dataset.animated = 'true';
+                            anime({
+                                targets: '.partner-card',
+                                opacity: [0, 1],
+                                translateY: [30, 0],
+                                delay: anime.stagger(150),
+                                duration: 750,
+                                easing: 'easeOutExpo'
+                            });
+                        }
+                    });
+                }, { threshold: 0.2 });
+                partnerObserver.observe(contactSection);
+            }
+        }
+
+        // Mobile Menu Toggle & Smooth Close Fix
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Initialize Everything on Window Load
+        window.onload = function () {
+            initThreeJS();
+            switchInitiative(0);
+            setupScrollAnimations();
+        };
+    </script>
+</body>
+
+</html>
